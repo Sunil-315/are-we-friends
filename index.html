@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Are we friends?</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/alpinejs" defer></script>
+</head>
+<body class="bg-[#AED6CF] min-h-screen flex items-center justify-center">
+    <div x-data="{found: null, isOn: false}"
+            class="flex flex-col items-center justify-center border-1 border-black py-8 px-4 rounded-lg bg-[#578FCA] w-full max-w-md space-y-4">
+        <div class="flex justify-between items-center w-full">
+            <p class="text-2xl font-semibold">
+                You
+            </p>
+                <input type="text" class="ml-4 px-3 py-2 border-1 bg-[#AED6CF] rounded-xl">
+        </div>
+        <div class="flex justify-between items-center w-full">
+            <p class="text-2xl font-semibold">
+                You're buddy
+            </p>
+                <input type="text" class="ml-4 px-3 py-2 border-1 bg-[#AED6CF] rounded-xl">
+        </div>
+        <button @click="found=Math.floor(Math.random()*100)+1, isOn=true"
+                class="border-1 border-blue rounded-lg bg-[#A7C1A8] text-black font-lg font-semibold hover:bg-[#819A91] px-4 py-2 shadow transition duration-200">
+            Find Match
+        </button>
+        <div x-show="isOn"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 scale-90"
+             x-transition:enter-end="opacity-100 scale-100"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 scale-100"
+             x-transition:leave-end="opacity-0 scale-90"
+                class="font-bold text-2xl text-orange">
+            <span x-text="found"></span><span>%</span>
+        </div>
+    </div>
+</body>
+</html>
