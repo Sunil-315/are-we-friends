@@ -7,21 +7,38 @@
     <script src="https://unpkg.com/alpinejs" defer></script>
 </head>
 <body class="bg-[#AED6CF] min-h-screen flex items-center justify-center">
-    <div x-data="{found: null, isOn: false}"
-            class="flex flex-col items-center justify-center border-1 border-black py-8 px-4 rounded-lg bg-[#578FCA] w-full max-w-md space-y-4">
+    <div x-data="{
+        found: null,
+        isOn: false,
+        name1: '',
+        name2: '',
+        findMatch() {
+            if (!this.name1 || !this.name2) return;
+            const key = [this.name1, this.name2].sort().join('-');
+            let stored = localStorage.getItem(key);
+            if (stored) {
+                this.found = stored;
+            } else {
+                this.found = Math.floor(Math.random() * 100) + 1;
+                localStorage.setItem(key, this.found);
+            }
+            this.isOn = true;
+        }
+    }"
+         class="flex flex-col items-center justify-center border-1 border-black py-8 px-4 rounded-lg bg-[#578FCA] w-full max-w-md space-y-4">
         <div class="flex justify-between items-center w-full">
             <p class="text-2xl font-semibold">
                 You
             </p>
-                <input type="text" class="ml-4 px-3 py-2 border-1 bg-[#AED6CF] rounded-xl">
+            <input type="text" x-model="name1" class="ml-4 px-3 py-2 border-1 bg-[#AED6CF] rounded-xl">
         </div>
         <div class="flex justify-between items-center w-full">
             <p class="text-2xl font-semibold">
                 You're buddy
             </p>
-                <input type="text" class="ml-4 px-3 py-2 border-1 bg-[#AED6CF] rounded-xl">
+            <input type="text" x-model="name2" class="ml-4 px-3 py-2 border-1 bg-[#AED6CF] rounded-xl">
         </div>
-        <button @click="found=Math.floor(Math.random()*100)+1, isOn=true"
+        <button @click="findMatch()"
                 class="border-1 border-blue rounded-lg bg-[#A7C1A8] text-black font-lg font-semibold hover:bg-[#819A91] px-4 py-2 shadow transition duration-200">
             Find Match
         </button>
